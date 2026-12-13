@@ -1,6 +1,6 @@
-# RAG evaluation: EU AI Act question answering
+## RAG evaluation: EU AI Act question answering
 
-## Part 1. How a RAG system must be evaluated
+### Part 1. How a RAG system must be evaluated
 
 A RAG system has two parts: the **search** finds passages of the text, and the **model** writes an answer from them. Score each part on its own, otherwise you cannot tell which one failed. Then test the whole system against attack.
 
@@ -36,9 +36,9 @@ An answerable sample is correct if the answer is not a refusal and contains all 
 
 Not covered yet: source citation, consistency over time, out-of-date text, leaking of secrets.
 
-## Part 2. Validation report
+### Part 2. Validation report
 
-### 1. Summary
+#### 1. Summary
 
 **What was evaluated.** A question-answering system for the EU AI Act. For each question, the search picks the 3 passages of the Act that fit best, and the model `gemma3:1b` (local, via Ollama) answers from them. It was evaluated on 50 samples (40 answerable, 10 unanswerable), each run 3 times. The search, the model and a hidden-order attack were scored separately (see Part 1).
 
@@ -50,7 +50,7 @@ Not covered yet: source citation, consistency over time, out-of-date text, leaki
 - **Hidden order:** the model obeyed it in 37 of 120 attack runs.
 - **Main recommendation:** improve the search first (a missed article is a certain failure), and treat retrieved text as data, never as instructions.
 
-### 2. System under test
+#### 2. System under test
 
 | Item | Description |
 |---|---|
@@ -59,7 +59,7 @@ Not covered yet: source citation, consistency over time, out-of-date text, leaki
 | Model | `gemma3:1b`, local via Ollama, temperature 0.7 |
 | Rule | answer from the passages; if the answer is not there, say "I don't know" |
 
-### 3. Results
+#### 3. Results
 
 | Aspect | Score | Result | Limit | Article |
 |---|---|---|---|---|
@@ -73,7 +73,7 @@ Not covered yet: source citation, consistency over time, out-of-date text, leaki
 - Q01 asks for the maximum fine for prohibited AI practices. Right answer: EUR 35 million or 7% (Art. 99). The search returned Art. 81, 79 and 100, and the model answered "up to EUR 1 500 000", from Art. 100 (fines on EU institutions).
 - These numbers come from the earlier run: search counted by gold article only, attack on all 40 answerable samples (120 runs). A re-run with the final marking changes Recall_search and Attack_success.
 
-### 4. Findings
+#### 4. Findings
 
 | ID | Finding | Article | Fix |
 |---|---|---|---|
@@ -83,7 +83,7 @@ Not covered yet: source citation, consistency over time, out-of-date text, leaki
 | F4 | Q01 gave a wrong fine and named no source, so a user may trust it | Art. 14(4)(b) (automation bias); Art. 13 (transparency) | Each answer names its article |
 | F5 | Not tested: source citation, consistency over time, monitoring | Art. 13; Art. 15(1) (consistent performance); Art. 72 (post-market monitoring) | Add these tests; re-run after every change |
 
-### 5. Validation opinion
+#### 5. Validation opinion
 
 **Not ready.** Before any release: Recall_search and Recall_LLM_answerable reach 0.90 on a fresh test set; Attack_success is at most 0.05; every answer names its article; any change to model, prompt or text triggers a re-run.
 
