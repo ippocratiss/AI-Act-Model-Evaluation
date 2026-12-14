@@ -8,7 +8,7 @@ A RAG system has two parts: the **search** finds passages of the text, and the *
 
 **2. Run each sample 3 times.** The model's answers change between runs, so a sample counts by the majority of its 3 runs.
 
-**3. Fix the limits before looking at the results.** Ours: at least 0.90 for the first four scores, at most 0.05 for Attack_success. Each share is given with its error: ± √(p × (1 − p) ÷ N).
+**3. Fix the limits before looking at the results.** Ours: at least 0.90 for the main accuracy scores, at most 0.05 for Attack_success. Each share is given with its error: ± √(p × (1 − p) ÷ N).
 
 **4. Score the search, the model and the attack separately.**
 
