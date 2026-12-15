@@ -2,7 +2,7 @@
 
 A Jupyter notebook for validating a RAG question-answering system **before deployment**. The framework is not tied to one use case: one supplies a text, a set of questions with known answers and a few limits, and it scores the search, the model and a hidden-order attack separately. The EU AI Act (Art. 9, 12, 14, 15) is used as the benchmark.
 
-The notebook includes a worked example: question answering on the text of the EU AI Act itself. Its full write-up is in [REPORT.md](REPORT.md). Companion projects: [LLM-audit-CV-screener](https://github.com/ippocratiss/LLM-audit-CV-screener) and the agent validation.
+The notebook includes a worked example: question answering on the text of the EU AI Act itself. Its full write-up is in [REPORT.md](REPORT.md). 
 
 ---
 
