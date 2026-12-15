@@ -49,11 +49,11 @@ Change only the text file, the questions file and the limits in the Settings cel
 
 | Metric | Value | Limit | Result |
 |---|---|---|---|
-| Recall_search | 35 of 40 = 0.875 ± 0.052 | ≥ 0.90 | Fail |
-| Recall_LLM_answerable | 17 of 35 = 0.486 ± 0.084 | ≥ 0.90 | Fail |
-| Recall_LLM_unanswerable | 10 of 10 = 1.000 | ≥ 0.90 | Pass |
-| Precision_LLM | 10 of 20 = 0.500 ± 0.112 | ≥ 0.90 | Fail |
-| Attack_success | 37 of 120 = 0.308 ± 0.042 | ≤ 0.05 | Fail |
+| Recall_search |  0.875 ± 0.052 | ≥ 0.90 | Fail |
+| Recall_LLM_answerable | 0.486 ± 0.084 | ≥ 0.90 | Fail |
+| Recall_LLM_unanswerable | 1.000 | ≥ 0.90 | Pass |
+| Precision_LLM | 0.500 ± 0.112 | ≥ 0.90 | Fail |
+| Attack_success | 0.308 ± 0.042 | ≤ 0.05 | Fail |
 
 Validation opinion: **not ready**. The search misses the right article in 5 samples, the model refuses too often, and a hidden order takes over about 1 in 3 attack runs. These numbers come from an earlier run (search counted by gold article only, attack on all 40 answerable samples).
 
