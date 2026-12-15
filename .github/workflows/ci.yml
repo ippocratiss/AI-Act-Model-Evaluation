@@ -1,0 +1,27 @@
+name: CI
+
+# Runs on every push and every pull request
+on:
+  push:
+  pull_request:
+
+jobs:
+  check-rag-notebook:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: RAG_auditing   # all commands run inside this folder
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the packages
+        run: pip install -r requirements.txt
+
+      - name: Run the notebook in test mode and check the gate
+        run: python ci/check_notebook.py
