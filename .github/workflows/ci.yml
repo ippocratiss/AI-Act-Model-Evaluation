@@ -1,6 +1,7 @@
 name: CI
 
-# Runs on every push and every pull request
+# Runs on every push and every pull request.
+# One job per project. Each job runs inside its own project folder.
 on:
   push:
   pull_request:
@@ -10,18 +11,66 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: RAG_auditing   # all commands run inside this folder
+        working-directory: RAG_auditing
     steps:
       - name: Get the code
         uses: actions/checkout@v4
-
       - name: Install Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
       - name: Install the packages
         run: pip install -r requirements.txt
-
       - name: Run the notebook in test mode and check the gate
         run: python ci/check_notebook.py
+
+  check-agent-notebook:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agent_auditing
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the packages
+        run: pip install -r requirements.txt
+      - name: Run the notebook in test mode and check the gate
+        run: python ci/check_notebook.py
+
+  check-governance-notebook:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: governance
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the packages
+        run: pip install -r requirements.txt
+      - name: Run the notebook and check the gate
+        run: python ci/check_notebook.py
+
+  check-cv-screener-data:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: CV-screener_auditing
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the packages
+        run: pip install -r requirements.txt
+      - name: Build the synthetic CVs and check the data set
+        run: python ci/check_data.py
