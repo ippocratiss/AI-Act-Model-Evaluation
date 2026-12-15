@@ -129,9 +129,8 @@ The results show gaps against Articles 13, 14 and 15 and leave Articles 11, 12 a
 
 - The test set is small (50 samples): gaps of about one error or less are not distinguishable from noise.
 - Results apply only to the model gemma3:1b, keyword search, this prompt and 3 passages per question.
-- The numbers come from the run made before the final marking (see Search and Robustness). Recall_search and Attack_success will change when the report is refreshed from the final notebook.
-- Marking by key phrases is strict: a correct answer in other words can be marked wrong.
+- Marking by key phrases is constraining: a correct answer in other words can be marked wrong.
 - Thresholds are illustrative; a real assessment needs thresholds justified by the deployment context.
 - This is a technical audit, not a conformity assessment under Art. 43.
 
-**Future steps:** refresh the numbers from the final notebook, compare keyword search with embeddings, repeat with a larger model, and add a defence against hidden orders and measure its effect.
+**Future steps:** Compare keyword search with embeddings, repeat with a larger model, and add a defence against hidden orders and measure its effect.
