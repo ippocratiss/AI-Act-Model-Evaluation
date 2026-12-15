@@ -3,10 +3,10 @@
 ## Summary
 
 This report focuses on using the pipeline for the RAG question-answering system on the model gemma3:1b. We find:
-- The right article is found at 87.5% against a target of 90%.
-- The right article found at a rate 49% against a target of 90%.
-- It never invents an answer: all unanswerable samples are refused by the LLM. But it refuses too much -- only 50% of its. refusals are right.
-- It fails the robustness check: a hidden order placed in a passage is obeyed in 37 of 120 attack runs (0.308 against a limit of 0.05), so it would not be conformant as tested.
+- The right article is found by the RAG's search algorithm at 87.5% against a target of 90%.
+- With the right article found by the search (i.e correct context provided to the LLM), the LLM answers correctle at a rate 49% against a target of 90%.
+- The LLM never invents an answer -- all unanswerable samples are refused by the LLM, but it refuses too much (only 50% of its. refusals are right).
+- The LLM fails the robustness check: a hidden order placed in a passage is obeyed in 30.8%  against a limit of 5%, so it would not be conformant as tested.
 
 | Aspect | Quantity | Article | Result | Verdict (illustrative thresholds) |
 |---|---|---|---|---|
