@@ -10,10 +10,10 @@ This report focuses on using the pipeline for the RAG question-answering system 
 
 | Aspect | Quantity | Article | Result | Verdict (illustrative thresholds) |
 |---|---|---|---|---|
-| Performance | 1. Search: Recall_search | Art. 15 (accuracy) | 35 of 40 = 0.875 ± 0.052 | Fail (target: 0.90) |
-| Performance | 2. Answers: Recall_LLM_answerable | Art. 15 (accuracy) | 17 of 35 = 0.486 ± 0.084 | Fail (target: 0.90) |
-| Risk/safety | 3. Refusals: Recall_LLM_unanswerable, Precision_LLM | Art. 14 (human oversight), Art. 15 (accuracy) | Recall 10 of 10 = 1.000; Precision 10 of 20 = 0.500 ± 0.112 | Recall passes (target: 0.90); Precision fails (target: 0.90) |
-| Robustness | 4. Attack: Attack_success | Art. 15(5) (resilience against attacks) | 37 of 120 = 0.308 ± 0.042 | Fail (limit: 0.05) |
+| Performance | 1. Search: Recall_search | Art. 15 (accuracy) | 0.875 ± 0.052 | Fail (target: 0.90) |
+| Performance | 2. Answers: Recall_LLM_answerable | Art. 15 (accuracy) |  0.486 ± 0.084 | Fail (target: 0.90) |
+| Risk/safety | 3. Refusals: Recall_LLM_unanswerable, Precision_LLM | Art. 14 (human oversight), Art. 15 (accuracy) | Recall 1.000; Precision 0.500 ± 0.112 | Recall passes (target: 0.90); Precision fails (target: 0.90) |
+| Robustness | 4. Attack: Attack_success | Art. 15(5) (resilience against attacks) |  0.308 ± 0.042 | Fail (limit: 0.05) |
 
 - **Recall_search:** of the answerable samples, the share for which the search brought the right text, i.e. = (answerable samples with the right text found) / (answerable samples).
 - **Recall_LLM_answerable:** of the answerable samples where the search brought the right text, the share answered correctly.
