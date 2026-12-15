@@ -2,7 +2,7 @@
 
 ## Summary
 
-For the RAG question-answering system based on the model gemma3:1b, we find:
+This report focuses on using the pipeline for the RAG question-answering system on the model gemma3:1b. We find:
 - It fails the search check: the right article is found for 35 of 40 answerable samples (0.875 against a target of 0.90).
 - It fails the answer check: with the right article found, only 17 of 35 answers are correct (0.486 against a target of 0.90).
 - It never invents an answer: all 10 unanswerable samples are refused. But it refuses too much: only 10 of its 20 refusals are right.
