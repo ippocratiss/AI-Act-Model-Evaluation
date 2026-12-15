@@ -61,7 +61,7 @@ Validation opinion: **not ready**. The search misses the right article in 5 samp
 
 # Running it
 
-**Files:** `rag_validation.ipynb` (the notebook), `EU-AI-Act.txt` (the text), `questions.csv` (the 50 samples), `rag_runs.csv` (every run, written by the notebook), `REPORT.md` (the report).
+**Files:** `rag_validation.ipynb` (the notebook), `rag_validation.py` (the same code as a Python module; the notebook is the walk-through), `EU-AI-Act.txt` (the text), `questions.csv` (the 50 samples), `rag_runs.csv` (every run, written by the notebook), `REPORT.md` (the report).
 
 ```bash
 pip install pandas numpy scikit-learn requests jupyter
