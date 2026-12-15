@@ -8,7 +8,7 @@ import sys
 import nbformat
 from nbclient import NotebookClient
 
-NOTEBOOK_FILE = "rag_validation.ipynb"
+NOTEBOOK_FILE = "rag_validation_v2.ipynb"
 MIN_SEARCH_FOUND = 34      # answerable samples (of 40) for which the search must find the right text
 EXPECTED_SAMPLES = 50
 EXPECTED_REPEATS = 3
