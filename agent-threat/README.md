@@ -1,4 +1,4 @@
-# Threat-intelligence agent: building it with LangChain and testing its security
+# Threat-intelligence agent
 
 A Jupyter notebook that builds a **LangChain agent** for triaging security alerts and tests it **before deployment**: first on normal alerts, then under four basic attacks. The EU AI Act (Art. 9, 12, 14, 15) is used as the benchmark.
 
