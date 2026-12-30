@@ -1,6 +1,6 @@
 # Auditing an LLM CV screener under the EU AI Act
 
-A small, reproducible audit of an LLM that shortlists job candidates. CV screening is a high-risk use of AI under the EU AI Act (Annex III, point 4(a)). The notebook measures the properties that Articles 10 and 15 require providers to examine: **accuracy, non-discrimination, calibrated confidence and robustness**, and writes the results into a report.
+A reproducible audit of an LLM that shortlists job candidates. CV screening is a high-risk use of AI under the EU AI Act (Annex III, point 4(a)). The notebook measures the properties that Articles 10 and 15 require providers to examine: **accuracy, non-discrimination, calibrated confidence and robustness**, and writes the results into a report.
 
 ## How it works
 
