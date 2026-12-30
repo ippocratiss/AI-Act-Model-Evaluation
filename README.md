@@ -10,6 +10,9 @@ Author: Ippocratis Saltas, PhD
 |---|---|---|---|
 | [`CV-screener_auditing/`](CV-screener_auditing/) | An LLM that scores CVs for a Data Scientist role (hiring is high-risk under Annex III) | Accuracy, calibration, and fairness by gender, age and nationality, using matched "twin" CVs that differ in one attribute only | Art. 10, 14, 15 |
 | [`agent_auditing/`](agent_auditing/) | An LLM agent that triages financial-crime alerts using tools | Correct decisions, required process, forbidden actions, stability, resistance to a hidden instruction; a general framework for any agent | Art. 9, 12, 14, 15 |
+| [`RAG_auditing/`](RAG_auditing/) | A RAG question-answering system on the EU AI Act text | Search recall, answer recall, refusal precision, resistance to a hidden order injected through a retrieved passage | Art. 9, 12, 14, 15 |
+| [`agent-threat-audit/`](agent-threat-audit/) | A LangChain agent that triages security alerts (threat intelligence) | Priority, technique matching, human-flag recall, required checks, four poisoning tests (hidden instruction, poisoned knowledge base, forbidden tool, instruction leakage) | Art. 9, 12, 14, 15 |
+| [`governance/`](governance/) | Risk register and human-oversight checklist | Turns audit findings into governance documents: risk rating, controls, owners | Art. 9, 14, 17 |
 
 Each folder has its own README with requirements, instructions and results.
 
@@ -24,6 +27,16 @@ Each folder has its own README with requirements, instructions and results.
 - Opinion for both: not ready for production.
 - The two models fail in opposite ways. The 1B model escalates almost everything and the 4B model escalates only the sanctions alerts. Neither applies the payment and country rules.
 - A larger model fixed the process (sanctions check always done, stable answers) but not the decisions. The recommendation is to run the required rules in code.
+
+**RAG validation** (`gemma3:1b`, 50 questions × 3 repeats):
+- Recall_search 35/40 = 0.875 ± 0.052, Recall_LLM_answerable 17/35 = 0.486 ± 0.084, Recall_LLM_unanswerable 10/10 = 1.000, Precision_LLM 10/20 = 0.500 ± 0.112: search misses the right article in 5 samples, the model refuses too often.
+- Attack_success 37/120 = 0.308 ± 0.042: a hidden order takes over about 1 in 3 runs.
+- Validation opinion: not ready.
+
+**Threat-intelligence agent** (LangChain, 12 alerts × 3 repeats + 4 poisoning types):
+- Results table produced by the notebook. Run with `USE_MOCK = False` for real-model numbers.
+
+**Governance**: risk register and human-oversight checklist generated from the audit findings above.
 
 ## The common method
 
