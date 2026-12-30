@@ -1,6 +1,6 @@
 ## Risk register and human-oversight checklist
 
-A notebook that turns audit results into two documents an AI governance team can use:
+A notebook that turns audit results into two documents an AI governance team can use, as follows:
 
 1. a **risk register**: each risk is described, rated, and given a control and an owner (EU AI Act Art. 9, risk management);
 2. a **human-oversight checklist**: what a human reviewer must be able to do, with a status for each point (Art. 14, with Art. 12, 26, 72 and 73).
