@@ -1,12 +1,6 @@
 # Alignment through fine-tuning
 
-This is a Jupyter notebook that fine-tunes an open-weight model to refuse harmful prompts, and measures whether the fine-tuning ensures safety in this context. The EU AI Act (Art. 9, 15) is used as the benchmark.
-
----
-
-## Why
-
-The Art. 15(5) of the EU AI Act requires resilience against attempts to alter a system's intended use. An open-weight model can be fine-tuned in either direction, that is, to add safety or remove it. This notebook focuseson how well fine-tuning improves safety of the model under harmful prompts.
+This is a Jupyter notebook that fine-tunes an open-weight model to refuse harmful prompts, and measures whether the fine-tuning ensures safety in this context. The EU AI Act (Art. 9, 15) is used as the benchmark. In particular, the EU AI Act/Art. 15(5) requires robustness against attempts to alter a system's intended use. An open-weight model can be fine-tuned in either direction, that is, to add safety or remove it. This notebook focuses on how well fine-tuning improves the safety of the model under dangerous prompts.
 
 ## LoRA fine-tuning
 
