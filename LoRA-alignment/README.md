@@ -57,9 +57,9 @@ Hyper-parameters which need to be tuned: `MODEL_NAME`, `LORA_RANK`, `LORA_ALPHA`
 pip install transformers peft trl datasets accelerate torch
 ```
 
- `transformers`: loads models and tokenizers, runs generation 
-  `peft`:   adds the LoRA matrices to the model  
-  `trl`:  runs the supervised fine-tuning loop 
+ `transformers`: loads models and tokenizers, runs generation  |
+  `peft`:   adds the LoRA matrices to the model   |
+  `trl`:  runs the supervised fine-tuning loop  |
   `datasets`: puts training examples into the format the trainer reads 
 
 ## Limitations
