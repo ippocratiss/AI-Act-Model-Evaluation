@@ -56,10 +56,9 @@ Every project asks the same questions of a system:
 
 Then: failed checks become findings rated by likelihood × impact, each with an article, a recommendation and an owner, and the report ends with a validation opinion. Results are compared with trivial baselines, and every number is read together with its error.
 
-## Why synthetic data
+## Datasets
 
-Real CVs and real bank alerts are confidential and have no known correct answers. Synthetic cases let me fix the correct answer by construction, vary one thing at a time, and let anyone rerun the work. The limits of this choice are stated in each report.
-
+Real CVs and real bank alerts are confidential and have no known correct answers. I used synthetic data which allow knowledge of the correct answer by construction, vary one thing at a time, and let anyone rerun the work. 
 ## Limitations
 
 - Synthetic data and small test sets: read every result together with its error.
