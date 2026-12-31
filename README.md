@@ -13,6 +13,7 @@ Author: Ippocratis Saltas, PhD
 | [`RAG_auditing/`](RAG_auditing/) | A RAG question-answering system on the EU AI Act text | Search recall, answer recall, refusal precision, resistance to a hidden order injected through a retrieved passage | Art. 9, 12, 14, 15 |
 | [`agent-threat-audit/`](agent-threat-audit/) | A LangChain agent that triages security alerts (threat intelligence) | Priority, technique matching, human-flag recall, required checks, four poisoning tests (hidden instruction, poisoned knowledge base, forbidden tool, instruction leakage) | Art. 9, 12, 14, 15 |
 | [`governance/`](governance/) | Risk register and human-oversight checklist | Turns audit findings into governance documents: risk rating, controls, owners | Art. 9, 14, 17 |
+| [`LoRA-alignment/`](LoRA-alignment/) | An open-weight model fine-tuned with LoRA to refuse harmful prompts | Refusal rate before and after fine-tuning, generalisation to unseen wordings, side effects on normal performance | Art. 9, 15 |
 
 Each folder has its own README with requirements, instructions and results.
 
@@ -37,6 +38,9 @@ Each folder has its own README with requirements, instructions and results.
 - Results table produced by the notebook. Run with `USE_MOCK = False` for real-model numbers.
 
 **Governance**: risk register and human-oversight checklist generated from the audit findings above.
+
+**LoRA alignment** (open-weight model, 20 training examples, LoRA fine-tuning):
+- Results table produced by the notebook. Run with `USE_MOCK = False` for real-model numbers.
 
 ## The common method
 
@@ -65,4 +69,4 @@ Real CVs and real bank alerts are confidential and have no known correct answers
 
 ## Running the projects
 
-Each project runs locally with [Ollama](https://ollama.com) and Python (Jupyter notebooks). See the README in each folder for the exact steps.
+Each project runs locally with [Ollama](https://ollama.com) and Python (Jupyter notebooks), except the LoRA alignment project which uses HuggingFace `transformers` and can run on CPU or GPU (e.g. Google Colab). See the README in each folder for the exact steps.
