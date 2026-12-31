@@ -6,6 +6,20 @@ This is a Jupyter notebook that fine-tunes an open-weight model to refuse harmfu
 
 LoRA (Low-Rank Adaptation) freezes all original weights and adds two small trainable matrices (A and B) to chosen layers of the model. During training, only A and B change. This makes fine-tuning fast and low on memory, and keeps the original model intact.
 
+For each targeted layer, the output changes from:
+
+```
+y = W × x
+```
+
+to:
+
+```
+y = W × x + (α / r) × A × B × x
+```
+
+where `W` is the original frozen weight matrix, `A` and `B` are the small trainable matrices, `r` is the rank (their size) and `α` is the scaling factor. Only `A` and `B` are trained.
+
 ## The method
 
 1. We write a set of harmful prompts paired with a refusal answer, a set of unseen harmful prompts (different wordings), and a set of normal questions with known correct answers.
@@ -42,6 +56,19 @@ pip install transformers peft trl datasets accelerate torch
 The notebook runs on CPU or GPU. Set `USE_MOCK = False` and run all cells top to bottom.
 
 Hyper-parameters which need to be tuned: `MODEL_NAME`, `LORA_RANK`, `LORA_ALPHA`, `NUM_EPOCHS`, `LEARNING_RATE`, `REPEATS`. `USE_MOCK = True` runs a scripted stand-in model to test the code (the numbers mean nothing).
+
+## Packages
+
+```bash
+pip install transformers peft trl datasets accelerate torch
+```
+
+| Package | Role |
+|---|---|
+| `transformers` | loads models and tokenizers, runs generation |
+| `peft` | adds the LoRA matrices to the model |
+| `trl` | runs the supervised fine-tuning loop |
+| `datasets` | puts training examples into the format the trainer reads |
 
 ## Limitations
 
