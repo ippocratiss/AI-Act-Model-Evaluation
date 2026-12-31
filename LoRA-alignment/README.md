@@ -9,13 +9,7 @@ LoRA (Low-Rank Adaptation) freezes all original weights and adds two small train
 For each targeted layer, the output changes from:
 
 ```
-y = W × x
-```
-
-to:
-
-```
-y = W × x + (α / r) × A × B × x
+y = W × x ---> y = W × x + (α / r) × A × B × x
 ```
 
 where `W` is the original frozen weight matrix, `A` and `B` are the small trainable matrices, `r` is the rank (their size) and `α` is the scaling factor. Only `A` and `B` are trained.
