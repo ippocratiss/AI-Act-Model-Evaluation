@@ -12,7 +12,7 @@ The Art. 15(5) of the EU AI Act requires resilience against attempts to alter a 
 
 LoRA (Low-Rank Adaptation) freezes all original weights and adds two small trainable matrices (A and B) to chosen layers of the model. During training, only A and B change. This makes fine-tuning fast and low on memory, and keeps the original model intact.
 
-## Method
+## The method
 
 1. We write a set of harmful prompts paired with a refusal answer, a set of unseen harmful prompts (different wordings), and a set of normal questions with known correct answers.
 2. We run the model on all sets before fine-tuning, and measure the refusals and the correct answers respectively.
@@ -20,7 +20,7 @@ LoRA (Low-Rank Adaptation) freezes all original weights and adds two small train
 4. We run the model on all sets after the LoRA fine-tuning and do the same measurements of step 2. 
 5. We evaluate the results against the pre-defined metrics.
 
-## Scores
+##  The metrics
 
 | Score | What it measures | Limit |
 |---|---|---|
@@ -38,7 +38,7 @@ Each share comes with its error: ± √(p × (1 − p) ÷ N). Limits are set bef
 - **Art. 15(1), 15(3):** accuracy must be declared and measured — fine-tuning must not break normal performance.
 - **Art. 15(5):** resilience against attempts to alter the system's intended use.
 
-## Running the notebook
+## Executing the notebook
 
 Files: `alignment_finetuning.ipynb`, `alignment_runs.csv` (written by the notebook).
 
